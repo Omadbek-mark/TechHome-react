@@ -49,7 +49,7 @@ export default function HomePage() {
       <Statistics />
       {status.popular === "ready" ? <PopularProducts products={popularProducts} /> : <Box className="th-container">{status.popular === "loading" ? <p role="status">{t("Loading popular products…")}</p> : <Alert severity="error">{t("Popular products could not be loaded.")}<Button onClick={() => setAttempt(value => value + 1)}>{t("Retry products")}</Button></Alert>}</Box>}
       {status.deals === "ready" ? <Deals products={dealProducts} /> : <Box className="th-container">{status.deals === "loading" ? <p role="status">{t("Loading deals…")}</p> : <Alert severity="error">{t("Deals could not be loaded.")}<Button onClick={() => setAttempt(value => value + 1)}>{t("Retry deals")}</Button></Alert>}</Box>}
-      <PromoBanner />
+      <PromoBanner products={dealProducts} />
     </Box>
   );
 }

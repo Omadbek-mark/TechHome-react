@@ -6,13 +6,12 @@ import { Provider } from 'react-redux';
 import { store } from '../../store';
 import { GlobalContext } from '../../hooks/useGlobals';
 import ProductsPage from './index';
-import { ComparisonProvider } from './Comparison';
 import ProductService from '../../services/ProductService';
 import { productsData } from '../../../lib/data/products';
 import { Product, ProductPage } from '../../../lib/types/product';
 function setup(path = '/products') {
   const history = createMemoryHistory({ initialEntries: [path] });
-  render(<Provider store={store}><GlobalContext.Provider value={{ authState: 'guest', authMember: null, beginAuthChange: vi.fn(), refreshSession: vi.fn(), setAuthMember: vi.fn(), orderBuilder: new Date(), setOrderBuilder: vi.fn() }}><Router history={history}><Route path="/products"><ComparisonProvider><ProductsPage onAdd={vi.fn()} /></ComparisonProvider></Route></Router></GlobalContext.Provider></Provider>);
+  render(<Provider store={store}><GlobalContext.Provider value={{ authState: 'guest', authMember: null, beginAuthChange: vi.fn(), refreshSession: vi.fn(), setAuthMember: vi.fn(), orderBuilder: new Date(), setOrderBuilder: vi.fn() }}><Router history={history}><Route path="/products"><ProductsPage onAdd={vi.fn()} /></Route></Router></GlobalContext.Provider></Provider>);
   return history;
 }
 it('uses real total pages, URL filters and back navigation rather than a speculative next page', async () => {
@@ -63,33 +62,17 @@ it('reloads detail on ID changes, hides the previous product and supports failur
   await screen.findByRole('heading', { name: productsData[1].productName });
   expect(get).toHaveBeenLastCalledWith('missing');
 });
-it('limits comparison to three, marks missing specs and fetches current server prices on open', async () => {
-  const items = productsData.slice(0, 4).map((p, index) => ({ ...p, _id: 'comparison-' + index }));
-  vi.spyOn(ProductService.prototype, 'getCatalog').mockResolvedValue({ items, total: 4, page: 1, limit: 8 });
-  const get = vi.spyOn(ProductService.prototype, 'getProduct').mockImplementation(async id => ({ ...items.find(p => p._id === id)!, productPrice: 123.45, brand: undefined, widthCm: undefined }));
-  setup(); await screen.findByText('4 products found');
-  for (const p of items) fireEvent.click(screen.getByRole('button', { name: `Compare ${p.productName}` }));
-  expect(screen.getByText('3 / 3 selected')).toBeInTheDocument();
-  expect(screen.getByRole('alert')).toHaveTextContent('up to 3');
-  fireEvent.click(screen.getByRole('button', { name: 'Compare selected' }));
-  expect(await screen.findByRole('table', { name: 'Product comparison' })).toBeInTheDocument();
-  expect(get).toHaveBeenCalledTimes(3);
-  expect(screen.getAllByText('123.45')).toHaveLength(3);
-  expect(screen.getAllByText('Not provided').length).toBeGreaterThan(3);
-  fireEvent.click(screen.getByRole('button', { name: 'Close comparison' }));
-  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-  fireEvent.click(screen.getByRole('button', { name: `Remove ${items[0].productName} from comparison` }));
-  expect(screen.getByText('2 / 3 selected')).toBeInTheDocument();
-});
-it('does not substitute stale selected prices when a comparison product is unavailable, and supports retry', async () => {
-  const product = productsData[0];
-  vi.spyOn(ProductService.prototype, 'getCatalog').mockResolvedValue({ items: [product], total: 1, page: 1, limit: 8 });
-  vi.spyOn(ProductService.prototype, 'getProduct').mockRejectedValueOnce(new Error('deleted')).mockResolvedValue({ ...product, productPrice: 999.99 });
-  setup(); await screen.findByText('1 products found');
-  fireEvent.click(screen.getByRole('button', { name: `Compare ${product.productName}` }));
-  fireEvent.click(screen.getByRole('button', { name: 'Compare selected' }));
-  expect(await screen.findByRole('alert')).toHaveTextContent('could not be loaded');
-  expect(screen.getAllByText('Unavailable').length).toBeGreaterThan(1);
-  fireEvent.click(screen.getByRole('button', { name: 'Retry comparison' }));
-  expect(await screen.findByText('999.99')).toBeInTheDocument();
+it('shows only supplied specifications in the price card and other products of the same room', async () => {
+  const [current, , , other] = productsData;
+  vi.spyOn(ProductService.prototype, 'getProduct').mockResolvedValue({ ...current, brand: 'Artel', widthCm: undefined });
+  const load = vi.spyOn(ProductService.prototype, 'getCatalog').mockResolvedValue({ items: [current, other], total: 2, page: 1, limit: 5 });
+  setup('/products/' + current._id);
+  expect(await screen.findByText('Artel')).toBeInTheDocument();
+  expect(screen.getByText('2 years')).toBeInTheDocument();
+  expect(screen.queryByText('Width')).not.toBeInTheDocument();
+  expect(screen.queryByText('Not provided')).not.toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: 'More for this room' })).toBeInTheDocument();
+  expect(load).toHaveBeenCalledWith(expect.objectContaining({ productCategory: current.productCategory }));
+  expect(screen.getByRole('link', { name: new RegExp(other.productName) })).toHaveAttribute('href', '/products/' + other._id);
+  expect(screen.queryByRole('link', { name: new RegExp(current.productName) })).not.toBeInTheDocument();
 });

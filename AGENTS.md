@@ -22,7 +22,7 @@
 - Credential bilan so‘rovlarda `src/lib/api/client.ts`dan foydalaning: CSRF, session epoch, 401 event. Login yangi CSRF qaytaradi; POST retry avtomatik emas. Logout/identity/window-tab change private cache va eski javoblarni bekor qiladi. Joriy [auth kontrakti](../TechHome/docs/auth-security.md), [hisobot](../TechHome/docs/stage-2-summary.md).
 - Narx/stock/total/status serverdan. Savat estimate yakuniy summa emas. Double-submitni bloklang; bitta niyatning retry’sida `Idempotency-Key` o‘zgarmasin.
 - 5-bosqich: UI matni `src/lib/i18n`dagi `useI18n`/`translate` orqali UZ/RU/ENda bo‘lsin. `errorMessage` stable code’ni tarjima qiladi, raw server message’ni chiqarmaydi. Til setter’ida route/query/auth yoki savatni reset qilmang. Katalog nom/tavsifi original ma’lumot, taxminiy tarjima yo‘q. Yangi key uch tilda va bir xil interpolation tokenlari bilan; `responsive.css`dagi feature override tartibini saqlang. [Kontrakt](../TechHome/docs/ui-language-errors.md), [hisobot](../TechHome/docs/stage-5-summary.md).
-- 4-bosqich [katalog kontrakti](../TechHome/docs/catalog-contract.md): `/product/catalog` haqiqiy total bilan, query helper `src/lib/catalog/query.ts`; sort/filter o‘zgarishi page=1. Comparison provider products/advisor route guruhida, max 3, ochilganda current detail qayta olinadi. Missing specs, unavailable va error/retry ajratilsin; frontend installmentni o‘zi hisoblamasin.
+- 4-bosqich [katalog kontrakti](../TechHome/docs/catalog-contract.md): `/product/catalog` haqiqiy total bilan, query helper `src/lib/catalog/query.ts`; sort/filter o‘zgarishi page=1. Mahsulot detail sahifasida shu kategoriyadagi boshqa mahsulotlar `/product/catalog`dan olinadi (`RelatedProducts`), bo‘sh yoki xatoda bo‘lim yashirinadi. Unavailable va error/retry ajratilsin; frontend installmentni o‘zi hisoblamasin.
 - 3-bosqich [order kontrakti](../TechHome/docs/order-checkout.md): `src/lib/order/checkout.ts` retry niyatini member/cart signature bo‘yicha sessionStorage’da saqlaydi. Snapshot itemlar current productData’dan ustun, legacy `readOnly` orderlarda amal yo‘q. Server javobisiz status/summa muvaffaqiyatini ko‘rsatmang.
 - Payment demo: haqiqiy karta/CVV yig‘mang, saqlamang yoki loglamang; demo tasdiqlashni real payment deb atamang.
 - Frontendda GraphQL yoki Hotelia’ga xos kontraktni qo‘shmang: TechHome REST API’dan foydalanadi.
@@ -30,11 +30,14 @@
 ## Dizayn va foydalanuvchi oqimlari
 
 - Auth oynasidagi asl `/img/auth1.webp` rasm va rasm/form ikki ustunli dizaynni saqlang; mobil ekranda rasm tepada. Funksional auth tahriri bahonasida rasmni olib tashlamang yoki dizaynni soddalashtirmang.
-- Mavjud forest/amber/paper ranglari, typography, ProductTile va UI uslubini saqlang. UI library avlodlarini sababsiz ko‘paytirmang.
+- 2026-12-22 redesign: `--dusk` (to‘q yashil), `--lamp` (sariq), `--paper` ranglari va lokal Geologica shrifti (`public/fonts`). Umumiy sahifa uslubi `src/css/pages.css`da (`.page`, `.btn`, `.chip`, `.panel`), bosh sahifadagi uy `HouseHero` va `src/css/house.css`da.
+- Kategoriyalar uy xonalari: joylashuv foizlari `src/lib/catalog/rooms.ts`da, rasmlar `public/img/house-dark.webp` va `house-lit.webp`. Ikkala rasm bir xil kadrda bo‘lishi shart; rasm almashsa foizlarni ham yangilang. Yangi kategoriya xona ham talab qiladi.
+- Mahsulot rasmi uchun `ProductPhoto` ishlating: u oq hoshiyani brauzerda kesadi (`src/lib/catalog/photo.ts`), xatoda original rasm qoladi. Buning uchun `/uploads` javobida CORS ruxsati kerak.
+- Mavjud ranglar, typography, ProductTile va UI uslubini saqlang. UI library avlodlarini sababsiz ko‘paytirmang.
 - Loading, haqiqiy empty, network error va retry’ni ajrating; background refresh sahifani pirpiratmasin. Route ID almashsa detail yangilansin.
 - Filter/pagination URL’da; til almashganda route/query saqlanadi. Joriy UZ/RU/EN tizimidan foydalaning.
 - Mahsulot specs noma’lum bo‘lsa uydirmang. Statik rating yoki tasdiqlanmagan delivery/trade-in va’dasini haqiqiy imkoniyat sifatida ko‘rsatmang.
-- Comparison uchtagacha mahsulot bilan; noma’lum qiymatlar ochiq ko‘rsatiladi. Zero-stock qo‘shishni bloklang; server baribir yakuniy tekshiradi.
+- 2026-12-22 foydalanuvchi qarori: comparison (taqqoslash) funksiyasi olib tashlangan, so‘ralmasa qaytarmang. Detail sahifasida faqat kiritilgan specs narx kartasida ko‘rsatiladi, “Not provided” qatorlari chiqarilmaydi. Zero-stock qo‘shishni bloklang; server baribir yakuniy tekshiradi.
 - Fallback rasm fayli mavjud bo‘lsin; image error, noto‘g‘ri localStorage JSON va bo‘sh natijadan tiklanishni saqlang.
 - 360/390/768/1440px, gorizontal overflow, contrast, focus, keyboard, input label va modal dismissal tekshirilsin.
 - 2026-11-05 foydalanuvchi ko‘rsatmasi: `/advisor` endi **TechHome Product Assistant**, foydalanish/parvarish/xarid oldi suhbat yordamchisi. Provider nomini sahifa/menyu/error matnlarida chiqarmang. `AdvisorService` bounded plain-text `answer`ni tekshiradi; HTML/Markdown execution yo‘q, mahsulot kartalari bu sahifada yo‘q. Savol namunalari faqat inputni to‘ldiradi, avtomatik yubormaydi. [Amaldagi kontrakt](../TechHome/docs/advisor-contract.md).

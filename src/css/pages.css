@@ -1,0 +1,56 @@
+/* ================= SHARED PAGE KIT =================
+   One look for every inner page: paper ground, dusk ink, lamp accent, white panels. */
+.page { min-height: 62vh; padding: 52px 0 88px; background: var(--paper); color: var(--dusk); font-size: 16px; line-height: 1.5; }
+.page__inner { width: 100%; max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+.page__title { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+.page__lede { margin: 12px 0 0; font-size: 18px; color: #45635a; max-width: 34em; }
+:where(.page) p { margin-block: 0; }
+.page .MuiAlert-root { border-radius: 12px; align-items: center; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1.5px solid var(--dusk); border-radius: 10px; background: var(--dusk); color: #fff; font-size: 15px; font-weight: 600; line-height: 1.25; transition: background 0.2s, color 0.2s; }
+.btn:hover:not(:disabled) { background: #0e251e; }
+.btn:disabled { opacity: 0.45; }
+.btn--big { min-height: 54px; padding: 10px 28px; font-size: 17px; }
+.btn--line { background: transparent; color: var(--dusk); border-color: #9fb3aa; }
+.btn--line:hover:not(:disabled) { background: #e4ede8; border-color: var(--dusk); }
+.btn--line[aria-pressed="true"], .btn--lamp, .btn--lamp:hover:not(:disabled) { background: var(--lamp); border-color: var(--lamp); color: var(--dusk); }
+
+.chip { min-height: 44px; padding: 0 16px; border: 1.5px solid #c3d0c9; border-radius: 10px; background: transparent; color: var(--dusk); font-size: 15px; font-weight: 500; }
+.chip:hover { border-color: var(--dusk); }
+.chip[aria-pressed="true"] { background: var(--dusk); border-color: var(--dusk); color: #fff; }
+.chip--deal[aria-pressed="true"] { background: var(--lamp); border-color: var(--lamp); color: var(--dusk); }
+
+.panel { background: #fff; border-radius: 16px; padding: 28px; }
+.empty { padding: 64px 24px; border-radius: 16px; background: #fff; text-align: center; font-size: 18px; color: #45635a; }
+.back-link { display: inline-block; padding: 8px 0; margin-bottom: 14px; font-weight: 600; }
+.back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.is-low { color: #9b3c22; font-weight: 600; }
+
+.page-tabs { margin: 32px 0 0; border-bottom: 1.5px solid #cfdad4; }
+.page-tabs .MuiTab-root { min-height: 52px; padding: 8px 4px; margin-right: 28px; min-width: 0; font-size: 17px; color: #45635a; }
+.page-tabs .MuiTab-root.Mui-selected { color: var(--dusk); }
+.page-tabs .MuiTabs-indicator { height: 4px; background: var(--dusk); }
+.page .page-tab { padding: 28px 0 0; }
+
+/* A room cut from the house picture; the lit copy fades over the dark one. */
+.room-photo { position: relative; display: block; overflow: hidden; }
+.room-photo span { position: absolute; inset: 0; background-repeat: no-repeat; }
+.room-photo span + span { opacity: 0; transition: opacity 0.4s ease; }
+.room-photo span + .is-lit { opacity: 1; }
+
+.member-card { align-self: start; display: flex; flex-direction: column; align-items: flex-start; color: #45635a; }
+.member-card__avatar { width: 88px; height: 88px; border-radius: 16px; object-fit: cover; margin-bottom: 16px; }
+.member-card__name { font-size: 22px; font-weight: 650; line-height: 1.25; color: var(--dusk); overflow-wrap: anywhere; }
+.member-card dl { margin: 18px 0 0; width: 100%; border-top: 1.5px solid #dfe7e2; }
+.member-card dt { margin-top: 14px; font-size: 14px; }
+.member-card dd { margin: 0; color: var(--dusk); font-weight: 500; overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+  .page { padding: 28px 0 56px; }
+  .page__inner { padding: 0 16px; }
+  .page__lede { font-size: 17px; }
+  .panel { padding: 20px 16px; }
+  .page-tabs .MuiTab-root { margin-right: 20px; font-size: 16px; }
+}
+/* MUI fields already draw their own focus border. */
+.MuiOutlinedInput-root .MuiInputBase-input:focus-visible { outline: none !important; }
