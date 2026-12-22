@@ -7,8 +7,6 @@ const Footers = styled.div`
   width: 100%;
   height: 590px;
   display: flex;
-  background: #343434;
-  background-size: cover;
 `;
 
 export default function Footer() {
@@ -23,7 +21,7 @@ export default function Footer() {
             <Box>
               <img width={"300px"} src={"/icons/TechHome.svg"}  alt="" />
             </Box>
-            <Box className={"foot-desc-txt"}>{t("Explore the catalog and compare available product specifications. Orders and payment confirmation are demonstrations.")}</Box>
+            <Box className={"foot-desc-txt"}>{t("Explore the catalog by room. Orders and payment confirmation are demonstrations.")}</Box>
             <Box>{t("Andijan · Tashkent · Samarkand")}</Box>
             <Box className="sns-context">
               <img src={"/icons/facebook.svg"}  alt="" />

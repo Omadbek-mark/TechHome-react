@@ -1,5 +1,5 @@
 import { errorMessage, useI18n } from '../../../lib/i18n';
-import { Alert, Button, Stack } from '@mui/material';
+import { Alert } from '@mui/material';
 import TabPanel from '@mui/lab/TabPanel';
 import { useSelector } from 'react-redux';
 import { retrievePausedOrders } from './selector';
@@ -11,12 +11,12 @@ export default function PausedOrders({ setValue }: { setValue: (value: string) =
   const { t } = useI18n();
   const orders = useSelector(retrievePausedOrders);
   const { update, pending, error } = useOrderAction(setValue);
-  return <TabPanel value="1"><Stack>
+  return <TabPanel className="page-tab" value="1"><div className="orders__list">
     {error !== null && <Alert severity="error">{errorMessage(error)}</Alert>}
     {orders.map(order => <OrderCard key={order._id} order={order}>{order.readOnly === false && order.paymentMode === 'DEMO' && <>
-        <Button className="cancel-button" disabled={pending.includes(order._id)} onClick={() => update(order._id, OrderStatus.DELETE)}>{t("Cancel")}</Button>
-        <Button className="pay-button" disabled={pending.includes(order._id)} onClick={() => update(order._id, OrderStatus.PROCESS)}>{t("Demo confirmation")}</Button>
+        <button type="button" className="btn btn--line" disabled={pending.includes(order._id)} onClick={() => update(order._id, OrderStatus.DELETE)}>{t("Cancel")}</button>
+        <button type="button" className="btn" disabled={pending.includes(order._id)} onClick={() => update(order._id, OrderStatus.PROCESS)}>{t("Demo confirmation")}</button>
       </>}</OrderCard>)}
-    {!orders.length && <p>{t("No orders in this section.")}</p>}
-  </Stack></TabPanel>;
+    {!orders.length && <div className="empty">{t("No orders in this section.")}</div>}
+  </div></TabPanel>;
 }

@@ -1,4 +1,6 @@
 export default {
+	fontFamily: '"Geologica", "Segoe UI", sans-serif',
+	button: { textTransform: 'none' as const, fontWeight: 600 },
 	h1: {
 		fontWeight: 500,
 		fontSize: 35,

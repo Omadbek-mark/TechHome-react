@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Route, Switch, useLocation } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import AdvisorPage from "./screens/advisorPage";
-import { ComparisonProvider } from "./screens/productsPage/Comparison";
 import ProductsPage from "./screens/productsPage";
 import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
@@ -17,6 +16,7 @@ import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../lib/sweetAlert
 import MemberService from "./services/MemberService";
 import { useGlobals } from "./hooks/useGlobals";
 import "../css/app.css";
+import "../css/pages.css";
 import "../css/navbar.css";
 import "../css/footer.css";
 import "../css/responsive.css";
@@ -70,12 +70,8 @@ function App() {
         handleLogoutRequest={handleLogoutRequest}
       />
       <Switch>
-        <Route path={["/products", "/advisor"]}>
-          <ComparisonProvider><Switch>
-            <Route path="/advisor"><AdvisorPage /></Route>
-            <Route path="/products"><ProductsPage onAdd={onAdd} /></Route>
-          </Switch></ComparisonProvider>
-        </Route>
+        <Route path="/advisor"><AdvisorPage /></Route>
+        <Route path="/products"><ProductsPage onAdd={onAdd} /></Route>
         <Route path="/orders">
           <ProtectedScreen><OrdersPage /></ProtectedScreen>
         </Route>

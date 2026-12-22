@@ -109,16 +109,6 @@
     "uz": "Yopish",
     "ru": "Закрыть"
   },
-  "Appliances for your everyday life.": {
-    "en": "Appliances for your everyday life.",
-    "uz": "Kundalik hayotingiz uchun maishiy texnika.",
-    "ru": "Бытовая техника для повседневной жизни."
-  },
-  "Explore products, compare specifications and try demo orders.": {
-    "en": "Explore products, compare specifications and try demo orders.",
-    "uz": "Mahsulotlarni ko‘ring, xususiyatlarini solishtiring va demo buyurtmani sinang.",
-    "ru": "Изучайте товары, сравнивайте характеристики и пробуйте демозаказы."
-  },
   "Catalog details": {
     "en": "Catalog details",
     "uz": "Katalog ma’lumotlari",
@@ -128,16 +118,6 @@
     "en": "Check available specifications",
     "uz": "Mavjud xususiyatlarni tekshiring",
     "ru": "Проверяйте доступные характеристики"
-  },
-  "Product comparison": {
-    "en": "Product comparison",
-    "uz": "Mahsulotlarni taqqoslash",
-    "ru": "Сравнение товаров"
-  },
-  "Compare up to three products": {
-    "en": "Compare up to three products",
-    "uz": "Uchtagacha mahsulotni taqqoslang",
-    "ru": "Сравнивайте до трёх товаров"
   },
   "Demo orders": {
     "en": "Demo orders",
@@ -199,30 +179,10 @@
     "uz": "Hozircha chegirmali mahsulotlar yo‘q.",
     "ru": "Товаров со скидкой пока нет."
   },
-  "COMPARE": {
-    "en": "COMPARE",
-    "uz": "TAQQOSLASH",
-    "ru": "СРАВНЕНИЕ"
-  },
-  "Find a product that fits your needs": {
-    "en": "Find a product that fits your needs",
-    "uz": "Ehtiyojingizga mos mahsulotni toping",
-    "ru": "Найдите товар под ваши задачи"
-  },
-  "Compare up to three products using the specifications available in the catalog.": {
-    "en": "Compare up to three products using the specifications available in the catalog.",
-    "uz": "Katalogdagi mavjud xususiyatlar bo‘yicha uchtagacha mahsulotni taqqoslang.",
-    "ru": "Сравнивайте до трёх товаров по доступным характеристикам каталога."
-  },
   "Explore products": {
     "en": "Explore products",
     "uz": "Mahsulotlarni ko‘rish",
     "ru": "Смотреть товары"
-  },
-  "Explore the catalog and compare available product specifications. Orders and payment confirmation are demonstrations.": {
-    "en": "Explore the catalog and compare available product specifications. Orders and payment confirmation are demonstrations.",
-    "uz": "Katalogni ko‘ring va mavjud xususiyatlarni solishtiring. Buyurtmalar va to‘lov tasdiqlash demo tarzida ishlaydi.",
-    "ru": "Изучайте каталог и сравнивайте характеристики. Заказы и подтверждение оплаты работают в деморежиме."
   },
   "Andijan · Tashkent · Samarkand": {
     "en": "Andijan · Tashkent · Samarkand",
@@ -584,95 +544,10 @@
     "uz": "dyuym",
     "ru": "дюймов"
   },
-  "Compare": {
-    "en": "Compare",
-    "uz": "Taqqoslash",
-    "ru": "Сравнить"
-  },
-  "Compare {{name}}": {
-    "en": "Compare {{name}}",
-    "uz": "{{name}}ni taqqoslash",
-    "ru": "Сравнить {{name}}"
-  },
-  "Remove from comparison {{name}}": {
-    "en": "Remove from comparison {{name}}",
-    "uz": "{{name}}ni taqqoslashdan olish",
-    "ru": "Убрать {{name}} из сравнения"
-  },
-  "Remove {{name}} from comparison": {
-    "en": "Remove {{name}} from comparison",
-    "uz": "{{name}}ni taqqoslashdan olish",
-    "ru": "Убрать {{name}} из сравнения"
-  },
-  "Selected for comparison": {
-    "en": "Selected for comparison",
-    "uz": "Taqqoslash uchun tanlangan",
-    "ru": "Выбрано для сравнения"
-  },
-  "You can compare up to 3 products. Remove one to add another.": {
-    "en": "You can compare up to 3 products. Remove one to add another.",
-    "uz": "Uchtagacha mahsulotni taqqoslash mumkin. Yangisini qo‘shish uchun bittasini olib tashlang.",
-    "ru": "Можно сравнить до трёх товаров. Уберите один, чтобы добавить другой."
-  },
-  "Product comparison selection": {
-    "en": "Product comparison selection",
-    "uz": "Taqqoslash uchun tanlov",
-    "ru": "Выбор товаров для сравнения"
-  },
-  "/ 3 selected": {
-    "en": "/ 3 selected",
-    "uz": "/ 3 ta tanlangan",
-    "ru": "/ 3 выбрано"
-  },
-  "Compare selected": {
-    "en": "Compare selected",
-    "uz": "Tanlanganlarni taqqoslash",
-    "ru": "Сравнить выбранные"
-  },
-  "Clear comparison": {
-    "en": "Clear comparison",
-    "uz": "Tanlovni tozalash",
-    "ru": "Очистить сравнение"
-  },
-  "Compare products": {
-    "en": "Compare products",
-    "uz": "Mahsulotlarni taqqoslash",
-    "ru": "Сравнение товаров"
-  },
-  "Only catalog specifications are shown. Missing details are marked “Not provided”.": {
-    "en": "Only catalog specifications are shown. Missing details are marked “Not provided”.",
-    "uz": "Faqat katalogdagi xususiyatlar ko‘rsatiladi. Yetishmagan qiymatlar «Ma’lumot berilmagan» deb belgilanadi.",
-    "ru": "Показаны только данные каталога. Отсутствующие характеристики отмечены как «Не указано»."
-  },
-  "Loading current products…": {
-    "en": "Loading current products…",
-    "uz": "Joriy ma’lumotlar yuklanmoqda…",
-    "ru": "Загрузка актуальных товаров…"
-  },
-  "Some products could not be loaded or are no longer available.": {
-    "en": "Some products could not be loaded or are no longer available.",
-    "uz": "Ayrim mahsulotlar yuklanmadi yoki endi mavjud emas.",
-    "ru": "Некоторые товары не удалось загрузить или они больше недоступны."
-  },
-  "Specification": {
-    "en": "Specification",
-    "uz": "Xususiyat",
-    "ru": "Характеристика"
-  },
-  "Current price (USD)": {
-    "en": "Current price (USD)",
-    "uz": "Joriy narx (USD)",
-    "ru": "Текущая цена (USD)"
-  },
   "Available stock": {
-    "en": "Available stock",
-    "uz": "Mavjud miqdor",
-    "ru": "Остаток на складе"
-  },
-  "Close comparison": {
-    "en": "Close comparison",
-    "uz": "Taqqoslashni yopish",
-    "ru": "Закрыть сравнение"
+    "en": "Availability",
+    "uz": "Mavjudligi",
+    "ru": "Наличие"
   },
   "Cart": {
     "en": "Cart",
@@ -755,19 +630,19 @@
     "ru": "Разделы заказов"
   },
   "PAUSED ORDERS": {
-    "en": "PAUSED ORDERS",
-    "uz": "KUTILAYOTGAN",
-    "ru": "ОЖИДАЮТ"
+    "en": "Awaiting",
+    "uz": "Kutilayotgan",
+    "ru": "Ожидают"
   },
   "PROCESS ORDERS": {
-    "en": "PROCESS ORDERS",
-    "uz": "TASDIQLANGAN",
-    "ru": "ПОДТВЕРЖДЕНЫ"
+    "en": "Confirmed",
+    "uz": "Tasdiqlangan",
+    "ru": "Подтверждены"
   },
   "FINISHED ORDERS": {
-    "en": "FINISHED ORDERS",
-    "uz": "YAKUNLANGAN",
-    "ru": "ЗАВЕРШЕНЫ"
+    "en": "Finished",
+    "uz": "Yakunlangan",
+    "ru": "Завершены"
   },
   "Historical order — view only.": {
     "en": "Historical order — view only.",
@@ -919,25 +794,20 @@
     "uz": "Chegirmalarni qayta yuklash",
     "ru": "Повторить загрузку скидок"
   },
-  "Retry comparison": {
-    "en": "Retry comparison",
-    "uz": "Taqqoslashni qayta yuklash",
-    "ru": "Повторить загрузку сравнения"
-  },
   "TERMS": {
-    "en": "TERMS",
-    "uz": "QOIDALAR",
-    "ru": "ПРАВИЛА"
+    "en": "Terms",
+    "uz": "Qoidalar",
+    "ru": "Правила"
   },
   "FAQ": {
-    "en": "FAQ",
-    "uz": "SAVOL-JAVOB",
-    "ru": "ВОПРОСЫ"
+    "en": "Questions",
+    "uz": "Savol-javob",
+    "ru": "Вопросы"
   },
   "CONTACT": {
-    "en": "CONTACT",
-    "uz": "ALOQA",
-    "ru": "КОНТАКТЫ"
+    "en": "Contact",
+    "uz": "Aloqa",
+    "ru": "Контакты"
   },
   "Contact": {
     "en": "Contact",
@@ -989,11 +859,6 @@
     "uz": "Mahsulot haqida ma’lumot",
     "ru": "Информация о товаре"
   },
-  "Missing specifications are marked as not provided. Confirm warranty, delivery, installation and returns directly with the seller before any real purchase.": {
-    "en": "Missing specifications are marked as not provided. Confirm warranty, delivery, installation and returns directly with the seller before any real purchase.",
-    "uz": "Yetishmagan xususiyatlar berilmagan deb belgilanadi. Haqiqiy xariddan oldin kafolat, yetkazish, o‘rnatish va qaytarish shartlarini sotuvchidan aniqlang.",
-    "ru": "Отсутствующие характеристики отмечены отдельно. Перед реальной покупкой уточните у продавца гарантию, доставку, установку и возврат."
-  },
   "This version demonstrates ordering. No money is charged and delivery is not arranged by the demo.": {
     "en": "This version demonstrates ordering. No money is charged and delivery is not arranged by the demo.",
     "uz": "Bu versiya buyurtma oqimini namoyish qiladi. Pul yechilmaydi va demo orqali yetkazish tashkil etilmaydi.",
@@ -1008,16 +873,6 @@
     "en": "No. Demo confirmation does not charge money. Do not enter card details.",
     "uz": "Yo‘q. Demo tasdiqlashda pul yechilmaydi. Karta ma’lumotlarini kiritmang.",
     "ru": "Нет. Демоподтверждение не списывает деньги. Не вводите данные карты."
-  },
-  "How can I compare products?": {
-    "en": "How can I compare products?",
-    "uz": "Mahsulotlarni qanday taqqoslayman?",
-    "ru": "Как сравнить товары?"
-  },
-  "Select up to three products in the catalog and open the comparison table.": {
-    "en": "Select up to three products in the catalog and open the comparison table.",
-    "uz": "Katalogdan uchtagacha mahsulot tanlab, taqqoslash jadvalini oching.",
-    "ru": "Выберите до трёх товаров в каталоге и откройте таблицу сравнения."
   },
   "Why are some specifications missing?": {
     "en": "Why are some specifications missing?",
@@ -1364,11 +1219,6 @@
     "uz": "Maslahatchi holatini qayta tekshirish",
     "ru": "Проверить доступность снова"
   },
-  "The AI advisor is currently unavailable. You can still browse and compare products in the catalog.": {
-    "en": "The AI advisor is currently unavailable. You can still browse and compare products in the catalog.",
-    "uz": "AI maslahatchi hozircha ishlamayapti. Katalogda mahsulotlarni ko‘rish va taqqoslash mumkin.",
-    "ru": "ИИ-помощник сейчас недоступен. Вы можете просматривать и сравнивать товары в каталоге."
-  },
   "Daily limit: {{guest}} questions for guests, {{member}} when signed in.": {
     "en": "Daily limit: {{guest}} questions for guests, {{member}} when signed in.",
     "uz": "Kunlik limit: mehmonlar uchun {{guest}}, hisobga kirganlar uchun {{member}} ta savol.",
@@ -1470,9 +1320,9 @@
     "ru": "Цены каталога указаны в USD. Уточните бюджет в USD: пересчёт валюты не предполагается."
   },
   "AI_SPEC_UNSUPPORTED": {
-    "en": "Some requirements cannot be verified with the available catalog fields. Please simplify the request or compare products in the catalog.",
-    "uz": "Ayrim talablarni mavjud katalog maydonlari bilan tekshirib bo‘lmaydi. Savolni soddalashtiring yoki katalogda taqqoslang.",
-    "ru": "Часть требований нельзя проверить по доступным данным каталога. Упростите запрос или сравните товары в каталоге."
+    "en": "Some requirements cannot be verified with the available catalog fields. Please simplify the request or browse the catalog.",
+    "uz": "Ayrim talablarni mavjud katalog maydonlari bilan tekshirib bo‘lmaydi. Savolni soddalashtiring yoki katalogni ko‘ring.",
+    "ru": "Часть требований нельзя проверить по доступным данным каталога. Упростите запрос или посмотрите каталог."
   },
   "AI_SCOPE_ONLY": {
     "en": "I can help find appliances in the catalog. I cannot execute orders, payments or instructions to reveal private information.",
@@ -1593,5 +1443,90 @@
     "en": "What should I consider before buying a refrigerator?",
     "uz": "Muzlatgich sotib olishdan oldin nimalarga e’tibor beray?",
     "ru": "На что обратить внимание перед покупкой холодильника?"
+  },
+  "Which room are we upgrading?": {
+    "en": "Which room are we upgrading?",
+    "uz": "Uyingizning qaysi xonasi yangilanadi?",
+    "ru": "Какую комнату обновим?"
+  },
+  "Choose a room: its light comes on and shows an appliance for it.": {
+    "en": "Choose a room: its light comes on and shows an appliance for it.",
+    "uz": "Xonani bosing: chirog‘i yonadi va unga mos texnika ko‘rinadi.",
+    "ru": "Нажмите на комнату: в ней загорится свет и появится техника."
+  },
+  "Choose a room": {
+    "en": "Choose a room",
+    "uz": "Xonani tanlang",
+    "ru": "Выберите комнату"
+  },
+  "No appliances in this room yet.": {
+    "en": "No appliances in this room yet.",
+    "uz": "Bu xona uchun hozircha texnika yo‘q.",
+    "ru": "Для этой комнаты техники пока нет."
+  },
+  "Energy class {{value}}": {
+    "en": "Energy class {{value}}",
+    "uz": "Energiya klassi {{value}}",
+    "ru": "Класс энергии {{value}}"
+  },
+  "View product": {
+    "en": "View product",
+    "uz": "Ko‘rish",
+    "ru": "Смотреть"
+  },
+  "See the whole section: {{category}}": {
+    "en": "See the whole section: {{category}}",
+    "uz": "Bo‘limdagi barcha texnika: {{category}}",
+    "ru": "Весь раздел: {{category}}"
+  },
+  "A two-storey house in cross-section with five rooms": {
+    "en": "A two-storey house in cross-section with five rooms",
+    "uz": "Besh xonali ikki qavatli uyning kesimi",
+    "ru": "Двухэтажный дом с пятью комнатами в разрезе"
+  },
+  "To basket": {
+    "en": "To basket",
+    "uz": "Savatga",
+    "ru": "В корзину"
+  },
+  "Photo {{number}}": {
+    "en": "Photo {{number}}",
+    "uz": "{{number}}-rasm",
+    "ru": "Фото {{number}}"
+  },
+  "More for this room": {
+    "en": "More for this room",
+    "uz": "Shu xona uchun boshqa texnika",
+    "ru": "Ещё для этой комнаты"
+  },
+  "Not sure which appliance suits you?": {
+    "en": "Not sure which appliance suits you?",
+    "uz": "Qaysi texnika mos kelishini bilmayapsizmi?",
+    "ru": "Не знаете, какая техника вам подойдёт?"
+  },
+  "Ask the Product Assistant what to consider before buying, or how to use and care for an appliance you own.": {
+    "en": "Ask the Product Assistant what to consider before buying, or how to use and care for an appliance you own.",
+    "uz": "Texnika yordamchisidan so‘rang: xarid qilishdan oldin nimaga qarash kerak, borini qanday ishlatish va parvarish qilish kerak.",
+    "ru": "Спросите помощника: на что смотреть перед покупкой, как пользоваться техникой и ухаживать за ней."
+  },
+  "Ask the assistant": {
+    "en": "Ask the assistant",
+    "uz": "Yordamchidan so‘rash",
+    "ru": "Спросить помощника"
+  },
+  "Advice on choosing, use and care": {
+    "en": "Advice on choosing, use and care",
+    "uz": "Tanlash, foydalanish va parvarish bo‘yicha maslahat",
+    "ru": "Советы по выбору, использованию и уходу"
+  },
+  "Explore the catalog by room. Orders and payment confirmation are demonstrations.": {
+    "en": "Explore the catalog by room. Orders and payment confirmation are demonstrations.",
+    "uz": "Katalogni xonalar bo‘yicha ko‘ring. Buyurtmalar va to‘lov tasdiqlash demo tarzida ishlaydi.",
+    "ru": "Смотрите каталог по комнатам. Заказы и подтверждение оплаты работают в деморежиме."
+  },
+  "Only details supplied for the product are shown. Confirm warranty, delivery, installation and returns directly with the seller before any real purchase.": {
+    "en": "Only details supplied for the product are shown. Confirm warranty, delivery, installation and returns directly with the seller before any real purchase.",
+    "uz": "Mahsulot haqida faqat kiritilgan ma’lumotlar ko‘rsatiladi. Haqiqiy xariddan oldin kafolat, yetkazish, o‘rnatish va qaytarish shartlarini sotuvchidan aniqlang.",
+    "ru": "Показываются только указанные сведения о товаре. Перед реальной покупкой уточните у продавца гарантию, доставку, установку и возврат."
   }
 }

@@ -1,24 +1,20 @@
 import { useI18n } from '../../../lib/i18n';
 import { Link } from "react-router-dom";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import ArrowRight from "@mui/icons-material/ArrowRight";
+import ProductPhoto from "../../components/ProductPhoto";
+import { Product } from "../../../lib/types/product";
 
-export default function PromoBanner() {
+export default function PromoBanner({ products }: { products: Product[] }) {
   const { t } = useI18n();
   return (
-    <Box component="section" className="th-promo">
-      <Box className="th-container th-promo__inner">
-        <Box>
-          <Box className="th-eyebrow" sx={{ color: "var(--amber)" }}>
-            <Box component="span" className="th-dot th-dot--amber" />{t("COMPARE")}</Box>
-          <Typography component="h2" className="th-heading th-promo__title">{t("Find a product that fits your needs")}</Typography>
-          <Typography component="p" className="th-promo__lede">{t("Compare up to three products using the specifications available in the catalog.")}</Typography>
-        </Box>
-        <Button component={Link} to="/products" className="th-btn th-btn--amber">{t("Explore products")}<ArrowRight fontSize="small" />
-        </Button>
-      </Box>
-    </Box>
+    <section className="home-section">
+      <div className="th-container promo">
+        <div className="promo__text">
+          <h2 className="home-section__title">{t("Not sure which appliance suits you?")}</h2>
+          <p>{t("Ask the Product Assistant what to consider before buying, or how to use and care for an appliance you own.")}</p>
+          <Link to="/advisor" className="btn btn--big">{t("Ask the assistant")}</Link>
+        </div>
+        {products.length > 0 && <div className="promo__stage" aria-hidden="true">{products.slice(0, 3).map(p => <ProductPhoto key={p._id} path={p.productImages?.[0]} alt="" />)}</div>}
+      </div>
+    </section>
   );
 }

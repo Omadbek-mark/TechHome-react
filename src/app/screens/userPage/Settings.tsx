@@ -1,4 +1,4 @@
-import { Alert, Box, Button } from '@mui/material';
+import { Alert, Box } from '@mui/material';
 import { useGlobals } from '../../hooks/useGlobals';
 import { useEffect, useRef, useState } from 'react';
 import { MemberUpdateInput } from '../../../lib/types/member';
@@ -21,7 +21,7 @@ export function Settings() {
     try { const member = await new MemberService().updateMember(input, file); setAuthMember(member); setFile(undefined); setSaved(true); }
     catch (err) { setError(err); } finally { saving.current = false; setPending(false); }
   };
-  return <Box component="form" className="settings" onSubmit={submit}>
+  return <Box component="form" className="panel settings" onSubmit={submit}>
     {error !== null && <Alert severity="error">{errorMessage(error)}</Alert>}
     {saved && <Alert severity="success">{t('Profile saved.')}</Alert>}
     <Box className="member-media-frame">
@@ -41,6 +41,6 @@ export function Settings() {
       <div className="short-input"><label htmlFor="profile-address" className="spec-label">{t('Address')}</label><input id="profile-address" name="memberAddress" className="spec-input mb-address" maxLength={300} disabled={pending} autoComplete="street-address" value={input.memberAddress} onChange={event => update('memberAddress', event.target.value)} /></div>
     </Box>
     <Box className="input-frame"><div className="long-input"><label htmlFor="profile-description" className="spec-label">{t('Description')}</label><textarea id="profile-description" name="memberDesc" className="spec-textarea mb-description" maxLength={1000} disabled={pending} value={input.memberDesc} onChange={event => update('memberDesc', event.target.value)} /></div></Box>
-    <Box className="save-box"><Button type="submit" variant="contained" disabled={pending}>{t(pending ? 'Saving…' : 'Save')}</Button></Box>
+    <button type="submit" className="btn btn--big" disabled={pending}>{t(pending ? 'Saving…' : 'Save')}</button>
   </Box>;
 }

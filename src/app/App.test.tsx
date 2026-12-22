@@ -39,10 +39,40 @@ beforeEach(() => {
 describe("existing routes after the Vite migration", () => {
   it("renders the home page and requests the catalog without a live backend", async () => {
     renderApp();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Appliances for your everyday life.");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Which room are we upgrading?");
     await waitFor(() => expect(ProductService.prototype.getProducts).toHaveBeenCalledTimes(2));
     expect(ProductService.prototype.getProducts).toHaveBeenCalledWith({ page: 1, limit: 4, onSale: true });
     expect(screen.getByText("Popular products are not available.")).toBeInTheDocument();
+  });
+
+  it("lights the chosen room and shows its real product from the catalog", async () => {
+    const user = userEvent.setup();
+    const washer = { ...productsData[1], productImages: ["uploads/washer.png"] };
+    vi.mocked(ProductService.prototype.getCatalog).mockResolvedValue({ items: [washer], total: 1, page: 1, limit: 50 });
+    renderApp();
+    expect(await screen.findByText("No appliances in this room yet.")).toBeInTheDocument();
+    await user.click(within(screen.getByRole("group", { name: "Choose a room" })).getByRole("button", { name: "Laundry" }));
+    expect(screen.getByRole("link", { name: "View product" })).toHaveAttribute("href", "/products/p02");
+    expect(screen.getByRole("link", { name: "See the whole section: Laundry" })).toHaveAttribute("href", "/products?page=1&limit=8&productCategory=LAUNDRY");
+  });
+
+  it("offers a retry when the house catalog cannot be loaded", async () => {
+    const user = userEvent.setup();
+    vi.mocked(ProductService.prototype.getCatalog).mockRejectedValueOnce(new Error("offline"));
+    renderApp();
+    await user.click(await screen.findByRole("button", { name: "Retry" }));
+    expect(await screen.findByText("No appliances in this room yet.")).toBeInTheDocument();
+  });
+
+  it("filters the catalog by room and adds a visible product to the basket", async () => {
+    const user = userEvent.setup();
+    vi.mocked(ProductService.prototype.getCatalog).mockResolvedValue({ items: [productsData[1]], total: 1, page: 1, limit: 8 });
+    renderApp("/products");
+    await user.click(await screen.findByRole("button", { name: "Laundry" }));
+    expect(screen.getByRole("button", { name: "Laundry" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(await screen.findByRole("button", { name: `Add ${productsData[1].productName} to basket` }));
+    await user.click(screen.getByRole("button", { name: "Cart" }));
+    expect(within(screen.getByRole("dialog", { name: "Cart" })).getByText(productsData[1].productName)).toBeInTheDocument();
   });
 
   it("navigates to the catalog through the existing Products link", async () => {

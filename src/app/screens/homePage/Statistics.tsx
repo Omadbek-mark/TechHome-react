@@ -28,7 +28,7 @@ const WalletIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 const trustPoints = [
   { icon: TruckIcon, label: "Catalog details", detail: "Check available specifications" },
-  { icon: ShieldCheckIcon, label: "Product comparison", detail: "Compare up to three products" },
+  { icon: ShieldCheckIcon, label: "Product Assistant", detail: "Advice on choosing, use and care" },
   { icon: WalletIcon, label: "Demo orders", detail: "No real payment" },
 ];
 

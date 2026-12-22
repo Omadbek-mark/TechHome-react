@@ -5,7 +5,6 @@ import { createMemoryHistory } from 'history';
 import { GlobalContext } from '../../hooks/useGlobals';
 import AdvisorService from '../../services/AdvisorService';
 import AdvisorPage from './index';
-import { ComparisonProvider } from '../productsPage/Comparison';
 import { AdvisorResult } from '../../../lib/types/advisor';
 import { setLanguage, translate } from '../../../lib/i18n';
 import { Member } from '../../../lib/types/member';
@@ -14,7 +13,7 @@ const available = { available: true, guestDaily: 10, memberDaily: 30 };
 const advice: AdvisorResult = { replyCode: 'AI_ANSWERED', answer: 'Clean the accessible filter with power disconnected when safe. Follow your appliance manual.', products: [], allowance: { remaining: 9, dailyLimit: 10, resetsAt: '2026-11-02T00:00:00Z' } };
 function setup() {
   const history = createMemoryHistory({ initialEntries: ['/advisor'] });
-  const view = (member: Member | null = null) => <GlobalContext.Provider value={{ authState: member ? 'authenticated' : 'guest', authMember: member, beginAuthChange: vi.fn(), refreshSession: vi.fn(), setAuthMember: vi.fn(), orderBuilder: new Date(), setOrderBuilder: vi.fn() }}><Router history={history}><ComparisonProvider><Switch><Route path="/advisor"><AdvisorPage /></Route><Route path="/products"><p>Catalog route</p></Route></Switch></ComparisonProvider></Router></GlobalContext.Provider>;
+  const view = (member: Member | null = null) => <GlobalContext.Provider value={{ authState: member ? 'authenticated' : 'guest', authMember: member, beginAuthChange: vi.fn(), refreshSession: vi.fn(), setAuthMember: vi.fn(), orderBuilder: new Date(), setOrderBuilder: vi.fn() }}><Router history={history}><Switch><Route path="/advisor"><AdvisorPage /></Route><Route path="/products"><p>Catalog route</p></Route></Switch></Router></GlobalContext.Provider>;
   const rendered = render(view());
   return { history, ...rendered, identity: (member: Member) => rendered.rerender(view(member)) };
 }

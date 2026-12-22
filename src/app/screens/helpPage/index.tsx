@@ -1,7 +1,6 @@
 import { useI18n } from '../../../lib/i18n';
 import React from "react";
-import { Box, Container, Stack, Tabs } from "@mui/material";
-import Typography from "@mui/material/Typography";
+import { Tabs } from "@mui/material";
 import Tab from "@mui/material/Tab";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -24,59 +23,37 @@ export default function HelpPage() {
   };
 
   return (
-    <div className={"help-page"}>
-      <Container className={"help-container"}>
-        <TabContext value={value}>
-          <Box className={"help-menu"}>
-            <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-              <Tabs
-                value={value}
-                onChange={handleChange}
-                aria-label={t("Help sections")}
-                className={"table_list"} variant="scrollable" scrollButtons="auto"
-              >
-                <Tab label={t("TERMS")} value={"1"} />
-                <Tab label={t("FAQ")} value={"2"} />
-                <Tab label={t("CONTACT")} value={"3"} />
-              </Tabs>
-            </Box>
-          </Box>
-          <Stack>
-            <Stack className={"help-main-content"}>
-              <TabPanel value={"1"}>
-                <Stack className={"rules-box"}>
-                  <Box className={"rules-frame"}>
-                    {terms.map(value => <div key={value.title}><h2>{t(value.title)}</h2><p>{t(value.body)}</p></div>)}
-                  </Box>
-                </Stack>
-              </TabPanel>
-              <TabPanel value={"2"}>
-                <Stack className={"accordion-menu"}>
-                  {faq.map((value, number) => {
-                    return (
-                      <Accordion key={number}>
-                        <AccordionSummary
-                          expandIcon={<ExpandMoreIcon />}
-                          aria-controls={`faq-panel-${number}`}
-                          id={`faq-heading-${number}`}
-                        >
-                          <Typography>{t(value.question)}</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails id={`faq-panel-${number}`} aria-labelledby={`faq-heading-${number}`}>
-                          <Typography>{t(value.answer)}</Typography>
-                        </AccordionDetails>
-                      </Accordion>
-                    );
-                  })}
-                </Stack>
-              </TabPanel>
-              <TabPanel value={"3"}>
-                <Box className="th-container"><h2>{t("Contact")}</h2><p>{t("Contact the seller for confirmed product and purchase information.")}</p><a href="mailto:techHomeuz@gmail.com">{t("techHomeuz@gmail.com")}</a></Box>
-              </TabPanel>
-            </Stack>
-          </Stack>
-        </TabContext>
-      </Container>
-    </div>
+    <div className="page"><div className="page__inner help">
+      <h1 className="page__title">{t("Help")}</h1>
+      <TabContext value={value}>
+        <Tabs value={value} onChange={handleChange} aria-label={t("Help sections")} className="page-tabs" variant="scrollable" scrollButtons="auto">
+          <Tab label={t("TERMS")} value={"1"} />
+          <Tab label={t("FAQ")} value={"2"} />
+          <Tab label={t("CONTACT")} value={"3"} />
+        </Tabs>
+        <TabPanel value={"1"} className="page-tab">
+          <div className="terms">{terms.map(value => <div key={value.title}><h2>{t(value.title)}</h2><p>{t(value.body)}</p></div>)}</div>
+        </TabPanel>
+        <TabPanel value={"2"} className="page-tab">
+          {faq.map((value, number) => (
+            <Accordion key={number} className="faq" disableGutters elevation={0} square>
+              <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls={`faq-panel-${number}`} id={`faq-heading-${number}`}>{t(value.question)}</AccordionSummary>
+              <AccordionDetails id={`faq-panel-${number}`} aria-labelledby={`faq-heading-${number}`}>{t(value.answer)}</AccordionDetails>
+            </Accordion>
+          ))}
+        </TabPanel>
+        <TabPanel value={"3"} className="page-tab">
+          <div className="contact">
+            <div><h2>{t("Contact")}</h2><p>{t("Contact the seller for confirmed product and purchase information.")}</p></div>
+            <div className="contact__lines">
+              <a href="tel:+998337070029">+998 33 707 00 29</a>
+              <a href="mailto:techHomeuz@gmail.com">{t("techHomeuz@gmail.com")}</a>
+              <span>{t("Tashkent City, Tashkent")}</span>
+              <span>{t("Mon–Sun · 9:00–20:00")}</span>
+            </div>
+          </div>
+        </TabPanel>
+      </TabContext>
+    </div></div>
   );
 }

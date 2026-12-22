@@ -5,6 +5,8 @@ import axios from 'axios';
 import { useI18n, errorMessage } from '../../../lib/i18n';
 import { AdvisorResult, AdvisorStatus, AdvisorReplyCode, advisorMessages } from '../../../lib/types/advisor';
 import AdvisorService from '../../services/AdvisorService';
+import RoomPhoto from '../../components/RoomPhoto';
+import { rooms } from '../../../lib/catalog/rooms';
 import { useGlobals } from '../../hooks/useGlobals';
 
 export default function AdvisorPage() {
@@ -36,20 +38,22 @@ export default function AdvisorPage() {
     } catch (err) { if (current === generation.current && !controller.signal.aborted && !axios.isCancel(err)) setError(err); }
     finally { if (current === generation.current) { submitting.current = false; setPending(false); } }
   };
-  return <main className="advisor-page th-container">
-    <header className="advisor-header"><span className="th-eyebrow">TechHome Product Assistant</span><h1>{t('Get to know your appliances')}</h1><p>{t('Practical help with everyday use, care and choosing the right appliance for your home.')}</p></header>
-    <Alert severity="info">{t('AI-powered guidance can be mistaken. Check your appliance manual for model-specific instructions. Do not share personal data, passwords or card details.')}</Alert>
+  return <main className="page advisor-page"><div className="page__inner advisor">
+    <header className="advisor__intro"><p className="advisor__name">TechHome Product Assistant</p><h1 className="page__title">{t('Get to know your appliances')}</h1><p className="page__lede">{t('Practical help with everyday use, care and choosing the right appliance for your home.')}</p>
+      <RoomPhoto room={rooms[4]} lit />
+    </header>
+    <div className="panel advisor__panel">
+    {!turns.length && <section className="advisor-examples" aria-label={t('Try a question')}><h2>{t('How can I help?')}</h2><div>
+      {['Why does my washing machine smell?', 'How do I clean an air conditioner filter?', 'What should I consider before buying a refrigerator?'].map(example => <Button key={example} className="advisor-example" disabled={pending || !status?.available} onClick={() => { setQuestion(t(example)); document.getElementById('assistant-question')?.focus(); }}>{t(example)}</Button>)}
+    </div></section>}
     {!status && !statusError && <p role="status">{t('Checking advisor availability…')}</p>}
     {statusError !== null && <Alert severity="error">{errorMessage(statusError)}<Button onClick={() => setRetryStatus(value => value + 1)}>{t('Retry advisor status')}</Button></Alert>}
     {status && !status.available && <Alert severity="warning">{t('The assistant is currently unavailable. Please try again later or browse the catalog.')}</Alert>}
     {authState === 'error' && <Alert severity="warning">{t('Unable to check your session. Please try again.')}<Button onClick={() => void refreshSession()}>{t('Retry')}</Button></Alert>}
     {status && <p className="advisor-limit">{t('Daily limit: {{guest}} questions for guests, {{member}} when signed in.', { guest: status.guestDaily, member: status.memberDaily })}</p>}
     {turns.length > 0 && <section className="advisor-conversation" aria-label={t('Advisor conversation')} aria-live="polite">
-      {turns.map((turn,index) => <Box className="th-card advisor-turn" key={index}><p><strong>{t('Your question')}</strong>: {turn.user}</p><div className={`advisor-answer ${turn.replyCode === 'AI_SAFETY' ? 'advisor-answer-safety' : ''}`}><strong>TechHome Product Assistant</strong><p>{turn.answer}</p></div></Box>)}
+      {turns.map((turn,index) => <Box className="advisor-turn" key={index}><p><strong>{t('Your question')}</strong>: {turn.user}</p><div className={`advisor-answer ${turn.replyCode === 'AI_SAFETY' ? 'advisor-answer-safety' : ''}`}><strong>TechHome Product Assistant</strong><p>{turn.answer}</p></div></Box>)}
     </section>}
-    {!turns.length && <section className="advisor-examples" aria-label={t('Try a question')}><h2>{t('How can I help?')}</h2><div>
-      {['Why does my washing machine smell?', 'How do I clean an air conditioner filter?', 'What should I consider before buying a refrigerator?'].map(example => <Button key={example} variant="outlined" disabled={pending || !status?.available} onClick={() => { setQuestion(t(example)); document.getElementById('assistant-question')?.focus(); }}>{t(example)}</Button>)}
-    </div></section>}
     <Box component="form" className="advisor-form" onSubmit={ask}>
       <TextField id="assistant-question" label={t('What would you like to know?')} placeholder={t('For example: why does my washing machine smell, and how can I clean it safely?')} multiline minRows={3} fullWidth value={question} onChange={event => setQuestion(event.target.value)} inputProps={{ maxLength: 600 }} disabled={pending || !status?.available} helperText={t('{{count}} / 600 characters', { count: question.length })} />
       <div className="advisor-actions"><Button variant="contained" type="submit" disabled={pending || !status?.available || question.trim().length < 2 || ['loading','error'].includes(authState)}>{t(pending ? 'Thinking…' : 'Send question')}</Button><Button type="button" onClick={reset} disabled={!turns.length && !question && !pending}>{t('New conversation')}</Button><Button component={Link} to="/products">{t('Browse catalog')}</Button></div>
@@ -57,6 +61,7 @@ export default function AdvisorPage() {
     {pending && <p role="status" className="advisor-pending"><CircularProgress size={20} />{t('Preparing your answer…')}</p>}
     {error !== null && <Alert severity="error">{errorMessage(error)} <Link to="/products">{t('Browse catalog')}</Link></Alert>}
     {result?.allowance && <p>{t('{{remaining}} of {{limit}} questions left today.', { remaining: result.allowance.remaining, limit: result.allowance.dailyLimit })}</p>}
-
-  </main>;
+    <Alert severity="info">{t('AI-powered guidance can be mistaken. Check your appliance manual for model-specific instructions. Do not share personal data, passwords or card details.')}</Alert>
+    </div>
+  </div></main>;
 }

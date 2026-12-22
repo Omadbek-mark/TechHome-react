@@ -36,9 +36,9 @@ Test qamrovi: bosh sahifa/katalog, product detail, login modal, API config/data/
 
 Standart UZ, qo‘shimcha RU/EN. Navbar’dagi til tanlovi localStorage’da saqlanadi, route/filter/auth’ni o‘zgartirmaydi. `src/lib/i18n` umumiy UI/xato tarjimasi; katalogning original ma’lumoti taxminiy tarjima qilinmaydi. Responsive va keyboard/focus tekshiruvi [5-bosqich hisobotida](../TechHome/docs/stage-5-summary.md); [kontrakt](../TechHome/docs/ui-language-errors.md).
 
-## Katalog va comparison
+## Katalog
 
-[Katalog kontrakti](../TechHome/docs/catalog-contract.md): public `/product/catalog` total va pagination bilan; URL filter/search/brand/deals/sort saqlanadi. Detail/compare server specs va narxlarini ko‘rsatadi, unknown qiymatlar “Not provided”. Comparison uchtagacha, products/advisor route guruhidagi xotirada; ular orasida tanlov saqlanadi, reload yoki boshqa bo‘limga chiqishda tozalanadi. Xatoda retry bor, eski javob joriy filter/detail ustiga yozilmaydi.
+[Katalog kontrakti](../TechHome/docs/catalog-contract.md): public `/product/catalog` total va pagination bilan; URL filter/search/brand/deals/sort saqlanadi. Detail server narxi va faqat kiritilgan specs’ni ko‘rsatadi, pastida shu kategoriyadagi boshqa mahsulotlar chiqadi. Comparison funksiyasi 2026-12-22 da olib tashlangan. Xatoda retry bor, eski javob joriy filter/detail ustiga yozilmaydi.
 
 ## TechHome Product Assistant
 

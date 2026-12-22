@@ -1,28 +1,23 @@
+import { Link } from "react-router-dom";
 import { useI18n } from '../../../lib/i18n';
-import Typography from "@mui/material/Typography";
 import ProductTile from "../../components/ProductTile";
 import { Product } from "../../../lib/types/product";
-import { Box } from "@mui/material";
 
 export default function PopularProducts({ products }: { products: Product[] }) {
   const { t } = useI18n();
-
   return (
-    <Box component="section" className="th-section">
-      <Box className="th-container">
-        <Box className="th-eyebrow">
-          <Box component="span" className="th-dot th-dot--forest" />{t("MOST VIEWED")}</Box>
-        <Typography component="h2" className="th-heading th-section__title">{t("Popular this month")}</Typography>
+    <section className="home-section">
+      <div className="th-container">
+        <div className="home-section__head">
+          <h2 className="home-section__title">{t("Popular this month")}</h2>
+          <Link to="/products" className="home-section__link">{t("All products")}</Link>
+        </div>
         {products.length === 0 ? (
-          <Box className="th-empty-state">{t("Popular products are not available.")}</Box>
+          <div className="th-empty-state">{t("Popular products are not available.")}</div>
         ) : (
-          <Box className="th-grid">
-            {products.map((p) => (
-              <ProductTile key={p._id} product={p} />
-            ))}
-          </Box>
+          <div className="shelf">{products.map((p) => <ProductTile key={p._id} product={p} />)}</div>
         )}
-      </Box>
-    </Box>
+      </div>
+    </section>
   );
 }
